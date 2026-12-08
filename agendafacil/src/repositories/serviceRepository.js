@@ -7,4 +7,12 @@ function listServices(db) {
     .all();
 }
 
-module.exports = { listServices };
+function findById(db, id) {
+  return (
+    db
+      .prepare('SELECT id, nome, descricao, preco, duracao_min AS duracaoMin FROM services WHERE id = ?')
+      .get(id) || null
+  );
+}
+
+module.exports = { listServices, findById };

@@ -10,7 +10,8 @@
     "fault": "jest --runInBand",
     "perf:10": "node tests/performance/run.js 10",
     "perf:30": "node tests/performance/run.js 30",
-    "seed": "node src/seed.js"
+    "seed": "node src/seed.js",
+    "seed:perf": "node src/seed.js 500"
   },
   "license": "ISC",
   "dependencies": {
