@@ -1,0 +1,30 @@
+{
+  "name": "agendafacil",
+  "version": "1.0.0",
+  "description": "AgendaFácil - API REST de agendamento de serviços (Trabalho Final de Teste de Software)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "bdd": "cucumber-js",
+    "fault": "jest --runInBand",
+    "perf:10": "node tests/performance/run.js 10",
+    "perf:30": "node tests/performance/run.js 30",
+    "seed": "node src/seed.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.0",
+    "autocannon": "^8.0.0",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["<rootDir>/tests/fault-injection/**/*.test.js"]
+  }
+}
