@@ -1,3 +1,5 @@
+const fs = require('node:fs');
+const path = require('node:path');
 const Database = require('better-sqlite3');
 
 const SERVICOS_INICIAIS = [
@@ -8,6 +10,9 @@ const SERVICOS_INICIAIS = [
 ];
 
 function createDb(file = process.env.DB_FILE || 'agendafacil.db') {
+  if (file !== ':memory:') {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+  }
   const db = new Database(file);
   db.pragma('foreign_keys = ON');
 

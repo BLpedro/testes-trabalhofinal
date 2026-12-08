@@ -86,6 +86,30 @@ ENDPOINT="/appointments/availability?date=AAAA-MM-DD&serviceId=1" npm run perf:3
 
 O `seed:perf` informa o intervalo de datas criado. No PowerShell, defina a variável antes: `$env:ENDPOINT="..."`.
 
+## Executando com containers (Docker)
+
+Pré-requisitos: Docker com Docker Compose v2 (`docker compose`).
+
+```bash
+# Subir a API em http://localhost:3000 (banco persistido no volume agendafacil_data)
+docker compose up -d --build api
+
+# Acompanhar logs ou verificar saúde
+docker compose logs -f api
+curl http://localhost:3000/health
+
+# Executar testes de Fault Injection e BDD (relatórios salvos em docs/evidencias/)
+docker compose --profile test run --rm tests
+
+# Executar testes de desempenho contra o container da API (resultados em tests/performance/results/)
+docker compose exec api npm run seed:perf
+docker compose --profile perf run --rm perf npm run perf:10
+docker compose --profile perf run --rm perf npm run perf:30
+
+# Parar e remover os containers (adicione -v para apagar o volume do banco)
+docker compose down
+```
+
 ## Estrutura
 
 ```

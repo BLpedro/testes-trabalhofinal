@@ -1,0 +1,15 @@
+node_modules/
+npm-debug.log*
+.git/
+.gitignore
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.env.*
+docs/evidencias/*.html
+docs/evidencias/*.json
+tests/performance/results/*.json
+.DS_Store
+Thumbs.db

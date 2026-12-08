@@ -1,0 +1,52 @@
+services:
+  api:
+    build:
+      context: .
+      target: production
+    container_name: agendafacil-api
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_FILE: /app/data/agendafacil.db
+      TZ: ${TZ:-America/Sao_Paulo}
+    volumes:
+      - agendafacil_data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+    volumes:
+      - ./docs/evidencias:/app/docs/evidencias
+    command: ["sh", "-c", "npm run fault && npm run bdd"]
+
+  perf:
+    profiles: ["perf"]
+    build:
+      context: .
+      target: test
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      BASE_URL: http://api:3000
+      ENDPOINT: ${ENDPOINT:-/services}
+      TZ: ${TZ:-America/Sao_Paulo}
+    volumes:
+      - ./tests/performance/results:/app/tests/performance/results
+    command: ["npm", "run", "perf:10"]
+
+volumes:
+  agendafacil_data:
