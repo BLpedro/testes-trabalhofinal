@@ -6,8 +6,18 @@ API REST de agendamento de serviços, desenvolvida para o Trabalho Final de Test
 
 ## Pré-requisitos
 
-- Node.js 20 ou superior (`node -v`)
-- Git
+- **Node.js 20 LTS ou 22 LTS** recomendado (`node -v`)
+- **Git**
+
+> **Nota sobre o `better-sqlite3` (módulo nativo C/C++):**
+> O pacote `better-sqlite3` (`^11.0.0`) utiliza código nativo em C/C++ para acessar o SQLite. Nas versões **Node.js 20 LTS** e **22 LTS**, o `npm install` baixa o binário pré-compilado automaticamente, sem exigir compilação local.
+>
+> Caso utilize uma versão mais recente do Node.js (como **Node 24+**) para a qual não haja binário pré-compilado disponível, o `npm` tentará compilar o módulo localmente via `node-gyp`, exigindo as seguintes dependências de build:
+> - **Windows:** [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) com a carga de trabalho **"Desenvolvimento para desktop com C++"** (*Desktop development with C++*, incluindo MSVC e Windows SDK) e **Python 3** no `PATH`.
+> - **Linux (Debian/Ubuntu):** `python3`, `make` e `g++` (pacote `build-essential`).
+> - **macOS:** Xcode Command Line Tools (`xcode-select --install`) e **Python 3**.
+>
+> Alternativamente, você pode executar o projeto via [Docker](#executando-com-containers-docker) sem precisar instalar essas ferramentas localmente.
 
 ## Instalação
 
