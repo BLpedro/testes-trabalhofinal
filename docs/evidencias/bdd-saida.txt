@@ -1,0 +1,12 @@
+ Container agendafacil-test Creating 
+ Container agendafacil-test Created 
+
+> agendafacil@1.0.0 bdd
+> cucumber-js
+
+Cannot use 'progress-bar' formatter for output to 'stdout' as not a TTY. Switching to 'progress' formatter.
+....................................
+
+5 scenarios (5 passed)
+26 steps (26 passed)
+0m00.107s (executing steps: 0m00.069s)
