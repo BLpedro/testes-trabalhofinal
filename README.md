@@ -1,11 +1,12 @@
 # AgendaFácil
 ## Integrantes
-Brenda Evers
-Joana Iuna de Morais
-Lucas Carvalho Peres
-Marco Antonio Miranda Ferreira
-Pedro Augusto Ferreira de Paula
-Pedro Barros Lemos
+
+- Brenda Evers
+- Joana Iuna de Morais
+- Lucas Carvalho Peres
+- Marco Antonio Miranda Ferreira
+- Pedro Augusto Ferreira de Paula
+- Pedro Barros Lemos
 ## 1. Visão geral
 
 API REST de agendamento de serviços, desenvolvida para o Trabalho Final de Teste de Software. Permite consultar serviços, agendar, consultar, cancelar e ver a disponibilidade de horários.
