@@ -6,23 +6,23 @@ Cenários automatizados com Jest e Supertest, executados contra a API real com b
 
 | Tipo | Como é injetado | O que simula |
 |---|---|---|
-| Transitória | `mockImplementationOnce(() => { throw ... })` com `SQLITE_BUSY` | Banco temporariamente travado: só a 1ª chamada falha, as seguintes usam a implementação real |
-| Persistente | `mockImplementation(() => { throw ... })` com `SQLITE_IOERR` | Erro de disco: toda chamada falha |
+| Transitória | `mockImplementationOnce(() => { throw ... })` com `SQLITE_BUSY` (cenário 3: `SQLITE_IOERR`) | Falha passageira, como banco temporariamente travado: só uma chamada falha (a 1ª; no cenário 3, a 2ª), as demais usam a implementação real |
+| Persistente | `mockImplementation(() => { throw ... })` com `SQLITE_IOERR` | Erro de disco: toda chamada falha (no cenário 3.1, só as chamadas pares de `findById`) |
 | Silenciosa | `mockReturnValueOnce(0)` | A função não lança erro, mas informa 0 linhas afetadas |
 
 ## Resumo
 
 | # | Cenário | Tipo de falha | Ponto de injeção | Requisito | Regras de negócio | Arquivo de origem |
 |---|---|---|---|---|---|---|
-| A | Falha de acesso ao banco ao listar serviços | Persistente | `serviceRepository.listServices` | RF01 | - | `tests/fault-injection/fault-injection.test.js` |
-| B | Banco indisponível e recuperação ao listar serviços | Transitória | `serviceRepository.listServices` | RF01 | - | `tests/fault-injection/fault-injection.test.js` |
-| 1 | Falha transitória na 1ª chamada de `findById` | Transitória | `appointmentRepository.findById` (1ª chamada) | RF04 | RN05, RN06 | `tests/fault-injection/fault-injection.test.js` |
-| 1.2 | Falha persistente na 1ª chamada de `findById` | Persistente | `appointmentRepository.findById` (1ª chamada) | RF04 | RN05, RN06 | `tests/fault-injection/fault-injection.test.js` |
-| 2 | Falha transitória no `updateStatus` | Transitória | `appointmentRepository.updateStatus` | RF04 | RN05, RN06 | `tests/fault-injection/fault-injection.test.js` |
-| 2.1 | Falha persistente no `updateStatus` | Persistente | `appointmentRepository.updateStatus` | RF04 | RN05, RN06 | `tests/fault-injection/fault-injection.test.js` |
-| 2.2 | Falha silenciosa no `updateStatus` (0 linhas afetadas) | Silenciosa | `appointmentRepository.updateStatus` | RF04 | RN05, RN06 | `tests/fault-injection/fault-injection.test.js` |
-| 3 | Falha transitória na 2ª chamada de `findById` | Transitória | `appointmentRepository.findById` (2ª chamada) | RF04 | RN05, RN06 | `tests/fault-injection/fault-injection.test.js` |
-| 3.1 | Falha persistente na 2ª chamada de `findById` | Persistente | `appointmentRepository.findById` (2ª chamada) | RF04 | RN05, RN06 | `tests/fault-injection/fault-injection.test.js` |
+| A | Falha de acesso ao banco ao listar serviços | Persistente | `serviceRepository.listServices` | RF01 | - | `tests/fault-injection/services.test.js` |
+| B | Banco indisponível e recuperação ao listar serviços | Transitória | `serviceRepository.listServices` | RF01 | - | `tests/fault-injection/services.test.js` |
+| 1 | Falha transitória na 1ª chamada de `findById` | Transitória | `appointmentRepository.findById` (1ª chamada) | RF04 | RN05, RN06 | `tests/fault-injection/services.test.js` |
+| 1.2 | Falha persistente em todas as chamadas de `findById` | Persistente | `appointmentRepository.findById` (todas as chamadas) | RF04 | RN05, RN06 | `tests/fault-injection/services.test.js` |
+| 2 | Falha transitória no `updateStatus` | Transitória | `appointmentRepository.updateStatus` | RF04 | RN05, RN06 | `tests/fault-injection/services.test.js` |
+| 2.1 | Falha persistente no `updateStatus` | Persistente | `appointmentRepository.updateStatus` | RF04 | RN05, RN06 | `tests/fault-injection/services.test.js` |
+| 2.2 | Falha silenciosa no `updateStatus` (0 linhas afetadas) | Silenciosa | `appointmentRepository.updateStatus` | RF04 | RN05, RN06 | `tests/fault-injection/services.test.js` |
+| 3 | Falha transitória (`SQLITE_IOERR`) na 2ª chamada de `findById` | Transitória | `appointmentRepository.findById` (2ª chamada) | RF04 | RN05, RN06 | `tests/fault-injection/services.test.js` |
+| 3.1 | Falha persistente nas chamadas pares de `findById` | Persistente | `appointmentRepository.findById` (chamadas pares: a 2ª de cada tentativa) | RF04 | RN05, RN06 | `tests/fault-injection/services.test.js` |
 
 ## Verificações reutilizadas nos cenários de cancelamento
 
@@ -31,7 +31,15 @@ Cenários automatizados com Jest e Supertest, executados contra a API real com b
 - **Agendamento cancelado e horário livre:** resposta 200 com status `CANCELADO`, status no banco `CANCELADO` e o horário volta a aparecer em `horariosDisponiveis`.
 
 
+Local:
+
 ```bash
-npx jest tests/fault-injection
+npm run fault
+```
+
+Docker:
+
+```bash
+docker compose --profile test run --rm --name agendafacil-test tests npm run fault
 ```
 
