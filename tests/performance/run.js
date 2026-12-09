@@ -1,9 +1,3 @@
-// Uso:  node tests/performance/run.js 10    (Experimento A)
-//       node tests/performance/run.js 30    (Experimento B)
-// Variáveis opcionais: BASE_URL (padrão http://localhost:3000), ENDPOINT (padrão /services)
-//
-// A API precisa estar rodando em outro terminal (npm start).
-
 const autocannon = require('autocannon');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -15,7 +9,15 @@ if (![10, 30].includes(conexoes)) {
 }
 
 const baseUrl = process.env.BASE_URL || 'http://localhost:3000';
-const endpoint = process.env.ENDPOINT || '/services';
+function dataFutura(dias) {
+  const d = new Date();
+  d.setDate(d.getDate() + dias);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+const endpoint =
+  process.env.ENDPOINT || `/appointments/availability?date=${dataFutura(1)}&serviceId=1`;
 const tempos = [];
 
 const instancia = autocannon(
