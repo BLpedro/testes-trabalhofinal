@@ -1,0 +1,11 @@
+{
+  "experimento": "B",
+  "endpoint": "/appointments/availability?date=2026-12-10&serviceId=1",
+  "usuariosVirtuais": 30,
+  "duracaoSegundos": 60,
+  "tempoMedioMs": 7.43,
+  "p95Ms": 11.414631,
+  "rps": 3783.24,
+  "totalRequisicoes": 226967,
+  "taxaErrosPct": 0
+}
