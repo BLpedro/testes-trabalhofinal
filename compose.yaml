@@ -1,3 +1,5 @@
+name: agendafacil
+
 services:
   api:
     build:
@@ -22,6 +24,7 @@ services:
     restart: unless-stopped
 
   tests:
+    container_name: agendafacil-test
     profiles: ["test"]
     build:
       context: .
@@ -33,6 +36,7 @@ services:
     command: ["sh", "-c", "npm run fault && npm run bdd"]
 
   perf:
+    container_name: agendafacil-perf
     profiles: ["perf"]
     build:
       context: .
@@ -42,7 +46,7 @@ services:
         condition: service_healthy
     environment:
       BASE_URL: http://api:3000
-      ENDPOINT: ${ENDPOINT:-/services}
+      ENDPOINT: ${ENDPOINT:-}
       TZ: ${TZ:-America/Sao_Paulo}
     volumes:
       - ./tests/performance/results:/app/tests/performance/results
