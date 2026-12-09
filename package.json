@@ -8,6 +8,7 @@
     "dev": "node --watch src/server.js",
     "bdd": "cucumber-js",
     "fault": "jest --runInBand",
+    "fault:report": "jest --runInBand --verbose --colors=false --setupFilesAfterEnv=\"<rootDir>/tests/fault-injection/relatorio/log-limpo.js\" --reporters=default --reporters=\"<rootDir>/tests/fault-injection/relatorio/reporter.js\"",
     "perf:10": "node tests/performance/run.js 10",
     "perf:30": "node tests/performance/run.js 30",
     "seed": "node src/seed.js",
