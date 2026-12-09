@@ -1,0 +1,508 @@
+[
+  {
+    "description": "  Para reservar um horário\n  Como cliente\n  Eu quero agendar um serviço respeitando as regras de negócio",
+    "elements": [
+      {
+        "description": "",
+        "id": "realizar-agendamento-(rf02);agendar-com-dados-válidos",
+        "keyword": "Cenário",
+        "line": 7,
+        "name": "Agendar com dados válidos",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 9145729
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que existem serviços cadastrados",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 688911
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Quando ",
+            "line": 9,
+            "name": "o cliente agenda o serviço \"Corte de cabelo\" às \"10:00\" de uma data futura",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 25829852
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Então ",
+            "line": 10,
+            "name": "o sistema deve responder com status 201",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:14"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 188248
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "E ",
+            "line": 11,
+            "name": "o agendamento deve ter status \"ATIVO\"",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 138008
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 146631
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "realizar-agendamento-(rf02);agendar-um-serviço-inexistente",
+        "keyword": "Cenário",
+        "line": 13,
+        "name": "Agendar um serviço inexistente",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 675944
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 14,
+            "name": "que existem serviços cadastrados",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 186041
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Quando ",
+            "line": 15,
+            "name": "o cliente agenda um serviço inexistente às \"10:00\" de uma data futura",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:39"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5747473
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Então ",
+            "line": 16,
+            "name": "o sistema deve responder com status 404",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:14"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 177044
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 126271
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "realizar-agendamento-(rf02);agendar-em-horário-que-conflita-com-a-duração-de-outro-agendamento",
+        "keyword": "Cenário",
+        "line": 18,
+        "name": "Agendar em horário que conflita com a duração de outro agendamento",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 567521
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 19,
+            "name": "que existem serviços cadastrados",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 223088
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "E ",
+            "line": 20,
+            "name": "que existe um agendamento ativo do serviço \"Coloração\" às \"10:00\" de uma data futura",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:30"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3675489
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Quando ",
+            "line": 21,
+            "name": "o cliente agenda o serviço \"Corte de cabelo\" às \"11:00\" de uma data futura",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2661755
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Então ",
+            "line": 22,
+            "name": "o sistema deve responder com status 409",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:14"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 107948
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "E ",
+            "line": 23,
+            "name": "a mensagem de erro deve informar que o horário está indisponível",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 349030
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 183884
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "realizar-agendamento-(rf02)",
+    "line": 2,
+    "keyword": "Funcionalidade",
+    "name": "Realizar agendamento (RF02)",
+    "tags": [],
+    "uri": "tests/bdd/features/agendamento.feature"
+  },
+  {
+    "description": "  Para liberar um horário que não será usado\n  Como cliente\n  Eu quero cancelar um agendamento ativo",
+    "elements": [
+      {
+        "description": "",
+        "id": "cancelar-agendamento-(rf04);cancelar-um-agendamento-ativo-libera-o-horário",
+        "keyword": "Cenário",
+        "line": 7,
+        "name": "Cancelar um agendamento ativo libera o horário",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 448891
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que existem serviços cadastrados",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 177294
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "E ",
+            "line": 9,
+            "name": "que existe um agendamento ativo do serviço \"Corte de cabelo\" às \"10:00\" de uma data futura",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:30"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3210663
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Quando ",
+            "line": 10,
+            "name": "o cliente consulta a disponibilidade do serviço \"Corte de cabelo\" nessa data",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:47"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4262161
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Então ",
+            "line": 11,
+            "name": "o horário \"10:00\" não deve estar disponível",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:65"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 113933
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Quando ",
+            "line": 12,
+            "name": "o cliente cancela esse agendamento",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2826194
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Então ",
+            "line": 13,
+            "name": "o sistema deve responder com status 200",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:14"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 151807
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "E ",
+            "line": 14,
+            "name": "o agendamento deve ter status \"CANCELADO\"",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 60381
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Quando ",
+            "line": 15,
+            "name": "o cliente consulta a disponibilidade do serviço \"Corte de cabelo\" nessa data",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:47"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3166451
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Então ",
+            "line": 16,
+            "name": "o horário \"10:00\" deve estar disponível",
+            "match": {
+              "location": "tests/bdd/steps/agendamento.steps.js:61"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 141166
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 151915
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "cancelar-agendamento-(rf04)",
+    "line": 2,
+    "keyword": "Funcionalidade",
+    "name": "Cancelar agendamento (RF04)",
+    "tags": [],
+    "uri": "tests/bdd/features/cancelamento.feature"
+  },
+  {
+    "description": "  Para escolher o que agendar\n  Como cliente\n  Eu quero ver os serviços disponíveis com preço e duração",
+    "elements": [
+      {
+        "description": "",
+        "id": "consultar-serviços-(rf01);listar-os-serviços-disponíveis",
+        "keyword": "Cenário",
+        "line": 7,
+        "name": "Listar os serviços disponíveis",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 429971
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que existem serviços cadastrados",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 208655
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Quando ",
+            "line": 9,
+            "name": "o cliente consulta os serviços",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3024604
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Então ",
+            "line": 10,
+            "name": "o sistema deve responder com status 200",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:14"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 81950
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "E ",
+            "line": 11,
+            "name": "a lista deve conter pelo menos 1 serviço",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 86719
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "E ",
+            "line": 12,
+            "name": "cada serviço deve informar nome, preço e duração",
+            "match": {
+              "location": "tests/bdd/steps/servicos.steps.js:23"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 87027
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 70476
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "consultar-serviços-(rf01)",
+    "line": 2,
+    "keyword": "Funcionalidade",
+    "name": "Consultar serviços (RF01)",
+    "tags": [],
+    "uri": "tests/bdd/features/servicos.feature"
+  }
+]
