@@ -1,5 +1,6 @@
 # AgendaFácil
-integrantes Brenda Evers
+## Integrantes
+Brenda Evers
 Joana Iuna de Morais
 Lucas Carvalho Peres
 Marco Antonio Miranda Ferreira
