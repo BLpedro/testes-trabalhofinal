@@ -3,9 +3,9 @@
   "endpoint": "/appointments/availability?date=2026-12-10&serviceId=1",
   "usuariosVirtuais": 10,
   "duracaoSegundos": 60,
-  "tempoMedioMs": 2.89,
-  "p95Ms": 5.89832,
-  "rps": 2942.4,
-  "totalRequisicoes": 176513,
+  "tempoMedioMs": 2.21,
+  "p95Ms": 4.484784,
+  "rps": 3830.44,
+  "totalRequisicoes": 229795,
   "taxaErrosPct": 0
 }
