@@ -1,4 +1,6 @@
 const express = require('express');
+const swaggerUi = require('swagger-ui-express');
+const openapi = require('./docs/openapi');
 const servicesRouter = require('./routes/services');
 const appointmentsRouter = require('./routes/appointments');
 const { AppError } = require('./errors');
@@ -10,6 +12,9 @@ function createApp(db) {
   app.get('/health', (req, res) => res.status(200).json({ status: 'ok' }));
   app.use('/services', servicesRouter(db));
   app.use('/appointments', appointmentsRouter(db));
+  app.get('/docs.json', (req, res) => res.status(200).json(openapi));
+  app.use('/docs', swaggerUi.serve);
+  app.get('/docs', swaggerUi.setup(openapi));
 
   app.use((req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));
 
