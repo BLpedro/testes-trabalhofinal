@@ -1,4 +1,5 @@
 # AgendaFácil
+
 ## Integrantes
 
 - Brenda Evers
@@ -172,7 +173,7 @@ Invoke-RestMethod -Method Patch -Uri http://localhost:3000/appointments/1/cancel
 | Desafio | Comando Docker | Comando local | Evidências |
 |---|---|---|---|
 | BDD | `docker compose --profile test run --rm --name agendafacil-test tests npm run bdd` | `npm run bdd` | `docs/evidencias/relatorio-bdd.html` e `relatorio-bdd.json` |
-| Fault Injection | `docker compose --profile test run --rm --name agendafacil-test tests npm run fault` | `npm run fault` | A preencher pela equipe de Fault Injection |
+| Fault Injection | `docker compose --profile test run --rm --name agendafacil-test tests npm run fault` | `npm run fault` | `docs/evidencias/fault-injection-saida.txt` |
 | BDD + Fault Injection | `docker compose --profile test run --rm --name agendafacil-test tests` | `npm run fault` e depois `npm run bdd` | As mesmas das duas linhas acima |
 | Desempenho | Ver [5.4](#54-desempenho) | Ver [5.4](#54-desempenho) | `tests/performance/results/resultado-10vu.json` e `resultado-30vu.json`; análise em [docs/desempenho.md](docs/desempenho.md) |
 
@@ -214,19 +215,58 @@ Em Node 22, se aparecer `isn't running (status: PENDING)`, aplique o contorno da
 
 ### 5.3 Fault Injection
 
+Os testes usam `jest.spyOn` para injetar falhas na camada de repositório e verificar como a API reage. Eles ficam em `tests/fault-injection/` e estão descritos em [docs/cenariosDeInjecaoDeFalhas.md](docs/cenariosDeInjecaoDeFalhas.md).
+
+| Cenário | Funcionalidade | Ponto de injeção | Falha injetada | Comportamento esperado |
+|---|---|---|---|---|
+| A | RF01 - Consultar serviços | `serviceRepository.listServices` | Persistente: lança `SQLITE_IOERR` | Erro 500 controlado, sem vazar detalhes internos |
+| B | RF01 - Consultar serviços | `serviceRepository.listServices` | Transitória: lança `SQLITE_BUSY` na 1ª chamada | Erro 500 na primeira requisição e resposta 200 com os serviços na seguinte |
+| 1 | RF04 - Cancelar agendamento | `appointmentRepository.findById` | Transitória: lança `SQLITE_BUSY` na 1ª chamada | Erro controlado, agendamento continua `ATIVO` e a retentativa cancela |
+| 1.2 | RF04 - Cancelar agendamento | `appointmentRepository.findById` | Persistente: lança `SQLITE_IOERR` em toda chamada | Erro controlado nas duas tentativas e agendamento continua `ATIVO` |
+| 2 | RF04 - Cancelar agendamento | `appointmentRepository.updateStatus` | Transitória: lança `SQLITE_BUSY` na 1ª chamada | Erro controlado, agendamento continua `ATIVO` e a retentativa cancela |
+| 2.1 | RF04 - Cancelar agendamento | `appointmentRepository.updateStatus` | Persistente: lança `SQLITE_IOERR` em toda chamada | Erro controlado nas duas tentativas e horário continua ocupado |
+| 2.2 | RF04 - Cancelar agendamento | `appointmentRepository.updateStatus` | Silenciosa: retorna 0 linhas afetadas na 1ª chamada | Erro controlado, agendamento continua `ATIVO` e a retentativa cancela |
+| 3 | RF04 - Cancelar agendamento | `appointmentRepository.findById` | Transitória: lança `SQLITE_IOERR` na 2ª chamada | Erro controlado, rollback para `ATIVO` e a retentativa cancela |
+| 3.1 | RF04 - Cancelar agendamento | `appointmentRepository.findById` | Persistente: lança `SQLITE_IOERR` na 2ª chamada de cada tentativa | Erro controlado e rollback para `ATIVO` nas duas tentativas |
+
+Erro controlado é uma resposta 500 com o campo `erro`, sem `SQLITE` nem stack trace.
+
 #### Docker
+
+Passo 1. No terminal, na raiz do projeto, execute:
 
 ```bash
 docker compose --profile test run --rm --name agendafacil-test tests npm run fault
 ```
 
+Resultado: o Compose constrói a imagem de teste, se necessário, executa os testes e remove o container. Os 9 testes passam.
+
 #### Local
+
+Passo 1. Instale as dependências, se ainda não instalou:
+
+```bash
+npm install
+```
+
+Passo 2. Execute os testes:
 
 ```bash
 npm run fault
 ```
 
-> A preencher pela equipe de Fault Injection: cenários, como executar, onde ficam as evidências e o link do documento.
+Resultado: os 9 testes passam.
+
+#### Evidência
+
+A saída da execução fica registrada em `docs/evidencias/fault-injection-saida.txt`. As linhas `[erro] SQLITE_IOERR` e `[erro] SQLITE_BUSY` no meio da saída são as falhas injetadas de propósito e tratadas pela API, não falhas dos testes.
+
+Para gerar o arquivo novamente, no PowerShell, na raiz do projeto:
+
+```powershell
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+cmd /c "docker compose --profile test run --rm -T --name agendafacil-test tests npm run fault 2>&1" | Tee-Object -FilePath docs/evidencias/fault-injection-saida.txt
+```
 
 ### 5.4 Desempenho
 
@@ -450,7 +490,8 @@ tests/
   performance/              script autocannon (run.js)
   performance/results/      resultados dos experimentos (JSON)
 docs/                       documentação do projeto
-  evidencias/               relatórios do BDD (HTML e JSON)
+  cenariosDeInjecaoDeFalhas.md  cenários de Fault Injection
+  evidencias/               relatórios do BDD (HTML e JSON) e fault-injection-saida.txt
 compose.yaml                serviços api, tests (perfil test) e perf (perfil perf)
 Dockerfile                  imagens de produção (API) e de teste
 cucumber.js                 configuração do BDD e dos relatórios
@@ -466,5 +507,14 @@ Containers: `agendafacil-api` (API), `agendafacil-test` (BDD e Fault Injection) 
 | [docs/regras-de-negocio.md](docs/regras-de-negocio.md) | Regras de negócio |
 | [docs/cenarioDeTestesBDD.md](docs/cenarioDeTestesBDD.md) | Cenários de BDD |
 | [docs/desempenho.md](docs/desempenho.md) | Experimentos de desempenho e análise |
-| Fault Injection | A preencher |
+| [docs/cenariosDeInjecaoDeFalhas.md](docs/cenariosDeInjecaoDeFalhas.md) | Cenários de Fault Injection, tipos de falha e verificações |
 | [Swagger](http://localhost:3000/docs) | Documentação interativa da API (requer a API em execução) |
+
+## 9. Integrantes
+
+- Brenda Evers
+- Joana Iuna de Morais
+- Lucas Carvalho Peres
+- Marco Antonio Miranda Ferreira
+- Pedro Augusto Ferreira de Paula
+- Pedro Barros Lemos

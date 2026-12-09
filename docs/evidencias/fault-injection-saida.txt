@@ -1,0 +1,317 @@
+ Container agendafacil-test Creating 
+ Container agendafacil-test Created 
+
+> agendafacil@1.0.0 fault
+> jest --runInBand
+
+  console.error
+    [erro] SQLITE_IOERR: disk I/O error
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+  console.error
+    [erro] SQLITE_BUSY: database is locked
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+  console.error
+    [erro] SQLITE_BUSY: database is locked
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+  console.error
+    [erro] SQLITE_IOERR: disk I/O error
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+  console.error
+    [erro] SQLITE_IOERR: disk I/O error
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+  console.error
+    [erro] SQLITE_BUSY: database is locked
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+  console.error
+    [erro] SQLITE_IOERR: disk I/O error
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+  console.error
+    [erro] SQLITE_IOERR: disk I/O error
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+  console.error
+    [erro] Falha ao atualizar status do agendamento.
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+  console.error
+    [erro] SQLITE_IOERR: disk I/O error
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+  console.error
+    [erro] SQLITE_IOERR: disk I/O error
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+  console.error
+    [erro] SQLITE_IOERR: disk I/O error
+
+      28 |       return res.status(400).json({ erro: 'JSON inválido no corpo da requisição.' });
+      29 |     }
+    > 30 |     console.error('[erro]', err.message);
+         |             ^
+      31 |     return res.status(500).json({ erro: 'Erro interno. Tente novamente mais tarde.' });
+      32 |   });
+      33 |
+
+      at error (src/app.js:30:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+PASS tests/fault-injection/services.test.js
+  Fault Injection - GET /services
+    ✓ Cenário A: falha de acesso ao banco -> erro controlado, sem vazar detalhes (50 ms)
+    ✓ Cenário B: banco indisponível, mas a aplicação se recupera depois da falha (8 ms)
+  Fault Injection - PATCH /appointments/:id/cancel (RF04)
+    ✓ Cenário 1: falha transitória na 1ª chamada de findById -> erro controlado e recuperação na retentativa (RN05/RN06) (27 ms)
+    ✓ Cenário 1.2: falha persistente na 1ª chamada de findById -> erro controlado sem alterar estado (16 ms)
+    ✓ Cenário 2: falha transitória no updateStatus -> preserva ATIVO e recupera na retentativa (RN05/RN06) (13 ms)
+    ✓ Cenário 2.1: falha persistente no updateStatus -> aborta operação e mantém horário ocupado (13 ms)
+    ✓ Cenário 2.2: falha silenciosa no updateStatus (0 linhas afetadas) -> retorna erro controlado e recupera na retentativa (12 ms)
+    ✓ Cenário 3: falha transitória na 2ª chamada de findById -> rollback e recuperação na retentativa (RN05/RN06) (17 ms)
+    ✓ Cenário 3.1: falha persistente na 2ª chamada de findById -> rollback em todas as tentativas (16 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        0.735 s
+Ran all test suites.
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
