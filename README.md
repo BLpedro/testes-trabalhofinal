@@ -60,7 +60,24 @@ No Windows (PowerShell), use `curl.exe` ou o Postman.
 
 ## Executando os testes
 
-| Desafio | Comando | Evidências geradas |
+**Forma recomendada e reproduzível: Docker Compose** (Node 20, ambiente idêntico ao validado). BDD e Fault Injection, com relatórios salvos em `docs/evidencias/`:
+
+```bash
+docker compose --profile test run --rm --name agendafacil-test tests
+```
+
+Desempenho via Docker: ver a seção "Executando com containers (Docker)".
+
+### Execução local (npm)
+
+O projeto foi validado com Node 20. Em Node 22, o `npm run bdd` pode falhar com o erro `isn't running (status: PENDING)` (carregamento duplo do cucumber). Contorno: definir `NODE_OPTIONS=--no-experimental-require-module` ou usar o Docker.
+
+| Shell | Comando |
+|---|---|
+| bash | `NODE_OPTIONS=--no-experimental-require-module npm run bdd` |
+| PowerShell | `$env:NODE_OPTIONS="--no-experimental-require-module"; npm run bdd` |
+
+| Desafio | Comando local | Evidências geradas |
 |---|---|---|
 | 1. BDD | `npm run bdd` | `docs/evidencias/relatorio-bdd.html` e `.json` |
 | 2. Fault Injection | `npm run fault` | saída do terminal (salve um print em `docs/evidencias/`) |
@@ -85,6 +102,15 @@ npm run perf:30
 ```
 
 Por padrão, o endpoint testado é `/appointments/availability?date=<amanhã>&serviceId=1`, com a data calculada pelo script, igual nos dois experimentos. Para testar outro endpoint, defina `ENDPOINT` (no PowerShell: `$env:ENDPOINT="..."`).
+
+### BDD
+
+| Item | Local |
+|---|---|
+| Comando (recomendado) | `docker compose --profile test run --rm --name agendafacil-test tests npm run bdd` |
+| Comando (local, Node 20) | `npm run bdd` (em Node 22, ver "Execução local (npm)") |
+| Cenários (5) | `tests/bdd/features/` e descrição em `docs/cenarioDeTestesBDD.md` |
+| Evidências | `docs/evidencias/relatorio-bdd.html`, `relatorio-bdd.json` e `bdd-saida.txt` |
 
 ## Executando com containers (Docker)
 
