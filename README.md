@@ -64,7 +64,7 @@ No Windows (PowerShell), use `curl.exe` ou o Postman.
 |---|---|---|
 | 1. BDD | `npm run bdd` | `docs/evidencias/relatorio-bdd.html` e `.json` |
 | 2. Fault Injection | `npm run fault` | saída do terminal (salve um print em `docs/evidencias/`) |
-| 3. Desempenho | `npm start` em um terminal e, em outro, `npm run perf:10` e `npm run perf:30` | `tests/performance/results/resultado-10vu.json` e `resultado-30vu.json` |
+| 3. Desempenho | `npm start` em um terminal e, em outro, `npm run perf:10` e `npm run perf:30` (ou via Docker, ver abaixo) | `tests/performance/results/resultado-10vu.json` e `resultado-30vu.json`; análise em `docs/desempenho.md` |
 
 ### Preparando o teste de desempenho
 
@@ -78,13 +78,13 @@ npm run seed:perf
 # 2. suba a API
 npm start
 
-# 3. em outro terminal, rode o experimento com um endpoint (use uma data com agendamentos)
-ENDPOINT="/appointments/availability?date=AAAA-MM-DD&serviceId=1" npm run perf:10
-# repita o passo 1 e rode:
-ENDPOINT="/appointments/availability?date=AAAA-MM-DD&serviceId=1" npm run perf:30
+# 3. em outro terminal, rode o experimento A
+npm run perf:10
+# repita o passo 1 e rode o experimento B:
+npm run perf:30
 ```
 
-O `seed:perf` informa o intervalo de datas criado. No PowerShell, defina a variável antes: `$env:ENDPOINT="..."`.
+Por padrão, o endpoint testado é `/appointments/availability?date=<amanhã>&serviceId=1`, com a data calculada pelo script, igual nos dois experimentos. Para testar outro endpoint, defina `ENDPOINT` (no PowerShell: `$env:ENDPOINT="..."`).
 
 ## Executando com containers (Docker)
 
@@ -99,16 +99,21 @@ docker compose logs -f api
 curl http://localhost:3000/health
 
 # Executar testes de Fault Injection e BDD (relatórios salvos em docs/evidencias/)
-docker compose --profile test run --rm tests
+docker compose --profile test run --rm --name agendafacil-test tests
 
 # Executar testes de desempenho contra o container da API (resultados em tests/performance/results/)
-docker compose exec api npm run seed:perf
-docker compose --profile perf run --rm perf npm run perf:10
-docker compose --profile perf run --rm perf npm run perf:30
+docker compose exec -T api npm run seed:perf
+docker compose --profile perf run --rm -T --name agendafacil-perf perf npm run perf:10
+# para o experimento B, recrie o banco (docker compose down -v, up, seed:perf) e rode com perf:30
+docker compose --profile perf run --rm -T --name agendafacil-perf perf npm run perf:30
 
 # Parar e remover os containers (adicione -v para apagar o volume do banco)
 docker compose down
 ```
+
+Containers: `agendafacil-api` (API), `agendafacil-test` (testes) e `agendafacil-perf` (desempenho). O `docker compose run` ignora o `container_name` do compose, por isso o `--name` nos comandos acima.
+
+Resultados e análise dos experimentos 10 x 30 usuários: `docs/desempenho.md` e `tests/performance/results/`.
 
 ## Estrutura
 
@@ -122,5 +127,5 @@ tests/bdd/features/        cenários .feature (Dado/Quando/Então)
 tests/bdd/steps/           implementação dos passos
 tests/fault-injection/     testes de injeção de falhas (Jest)
 tests/performance/         script autocannon e resultados
-docs/                      funcionalidades, regras de negócio e evidências
+docs/                      funcionalidades, regras de negócio, desempenho e evidências
 ```
