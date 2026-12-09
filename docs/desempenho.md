@@ -47,7 +47,7 @@ Para o experimento B, repetir os quatro comandos trocando `perf:10` por `perf:30
 
 Os tempos foram arredondados para duas casas decimais na exibição; os valores exatos estão nos arquivos JSON.
 
-Arquivos: `tests/performance/results/resultado-10vu.json`, `resultado-30vu.json` e a saída completa do terminal em `saida-10vu.txt` e `saida-30vu.txt`.
+Arquivos: `tests/performance/results/resultado-10vu.json`, `resultado-30vu.json` e a saída completa do terminal em `saida-10vu.txt` e `saida-30vu.txt`. O `resultado-10vu.json` foi regravado a partir da saída original do terminal (`saida-10vu.txt`) depois de ser sobrescrito por uma execução posterior.
 
 ## Comparação 10 x 30 usuários
 
