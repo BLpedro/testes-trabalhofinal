@@ -1,42 +1,94 @@
 # AgendaFácil
 
-API REST de agendamento de serviços, desenvolvida para o Trabalho Final de Teste de Software.
+## 1. Visão geral
 
-**Stack:** Node.js · Express · SQLite (better-sqlite3) · cucumber-js (BDD) · Jest + supertest (Fault Injection) · autocannon (desempenho)
+API REST de agendamento de serviços, desenvolvida para o Trabalho Final de Teste de Software. Permite consultar serviços, agendar, consultar, cancelar e ver a disponibilidade de horários.
 
-## Pré-requisitos
+| Item | Tecnologia |
+|---|---|
+| API | Node.js, Express |
+| Banco de dados | SQLite (`better-sqlite3`) |
+| BDD | cucumber-js |
+| Fault Injection | Jest, supertest |
+| Desempenho | autocannon |
+| Execução em container | Docker, Docker Compose |
 
-- **Node.js 20 LTS ou 22 LTS** recomendado (`node -v`)
-- **Git**
+## 2. Pré-requisitos
 
-> **Nota sobre o `better-sqlite3` (módulo nativo C/C++):**
-> O pacote `better-sqlite3` (`^11.0.0`) utiliza código nativo em C/C++ para acessar o SQLite. Nas versões **Node.js 20 LTS** e **22 LTS**, o `npm install` baixa o binário pré-compilado automaticamente, sem exigir compilação local.
->
-> Caso utilize uma versão mais recente do Node.js (como **Node 24+**) para a qual não haja binário pré-compilado disponível, o `npm` tentará compilar o módulo localmente via `node-gyp`, exigindo as seguintes dependências de build:
-> - **Windows:** [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) com a carga de trabalho **"Desenvolvimento para desktop com C++"** (*Desktop development with C++*, incluindo MSVC e Windows SDK) e **Python 3** no `PATH`.
-> - **Linux (Debian/Ubuntu):** `python3`, `make` e `g++` (pacote `build-essential`).
-> - **macOS:** Xcode Command Line Tools (`xcode-select --install`) e **Python 3**.
->
-> Alternativamente, você pode executar o projeto via [Docker](#executando-com-containers-docker) sem precisar instalar essas ferramentas localmente.
+Escolha um dos caminhos. O caminho Docker é o recomendado: o ambiente (Node 20) é idêntico ao validado e a imagem já inclui as ferramentas de build do módulo nativo.
 
-## Instalação
+| | Caminho Docker | Caminho local |
+|---|---|---|
+| Requisitos | Docker com Docker Compose v2 | Node.js 20+, npm e Git |
+| Verificar | `docker compose version` | `node -v` e `npm -v` |
+| Instalação de dependências | Automática, na construção da imagem | `npm install` |
+| Observação | Rode todos os comandos na raiz do projeto | Validado com Node 20. Em Node 22, ver [seção 6](#6-solução-de-problemas) |
+
+O `better-sqlite3` é um módulo nativo. Na instalação, ele tenta baixar um binário pré-compilado e, se não houver um para o seu Node, compila o módulo localmente. A compilação exige:
+
+- **Windows:** Visual Studio Build Tools com a carga "Desenvolvimento para desktop com C++" e Python 3 no `PATH`.
+- **Linux (Debian/Ubuntu):** pacote `build-essential` e `python3`.
+- **macOS:** Xcode Command Line Tools (`xcode-select --install`) e Python 3.
+
+## 3. Executando a aplicação
+
+### 3.1 Com Docker
+
+Passo 1. No terminal, na raiz do projeto, construa e suba a API:
+
+```bash
+docker compose up -d --build api
+```
+
+Resultado: o container `agendafacil-api` fica ativo em `http://localhost:3000`. O banco é persistido no volume `agendafacil_data`.
+
+Passo 2. Verifique a saúde da API:
+
+```bash
+curl http://localhost:3000/health
+```
+
+Resultado: `{"status":"ok"}`. No PowerShell, use `curl.exe` (ver [seção 6](#6-solução-de-problemas)).
+
+Passo 3. Para acompanhar os logs:
+
+```bash
+docker compose logs -f api
+```
+
+Passo 4. Para parar e remover os containers, mantendo o banco:
+
+```bash
+docker compose down
+```
+
+Para apagar também o volume do banco:
+
+```bash
+docker compose down -v
+```
+
+### 3.2 Localmente
+
+Passo 1. Instale as dependências, uma vez:
 
 ```bash
 npm install
 ```
 
-## Executando a aplicação
+Passo 2. Suba a API:
 
 ```bash
-npm start          # http://localhost:3000
+npm start
 ```
 
-O banco SQLite (`agendafacil.db`) é criado na primeira execução, com serviços iniciais.
+Resultado: a mensagem `AgendaFácil rodando em http://localhost:3000`. O arquivo `agendafacil.db` é criado na raiz do projeto, com os serviços iniciais. Pare a API com `Ctrl+C`.
 
-## Endpoints
+## 4. Endpoints e exemplos de uso
 
 | Método | Endpoint | Descrição |
 |---|---|---|
+| GET | `/health` | Verificação de saúde |
 | GET | `/services` | RF01 - Consultar serviços |
 | POST | `/appointments` | RF02 - Realizar agendamento |
 | GET | `/appointments` | RF03 - Consultar agendamentos (`?status=`, `?data=`) |
@@ -44,124 +96,362 @@ O banco SQLite (`agendafacil.db`) é criado na primeira execução, com serviço
 | PATCH | `/appointments/{id}/cancel` | RF04 - Cancelar agendamento |
 | GET | `/appointments/availability?date=AAAA-MM-DD&serviceId=1` | RF05 - Disponibilidade de horários |
 
-Detalhes, códigos de resposta e regras em `docs/funcionalidades.md` e `docs/regras-de-negocio.md`.
+Detalhes, códigos de resposta e regras: [docs/funcionalidades.md](docs/funcionalidades.md) e [docs/regras-de-negocio.md](docs/regras-de-negocio.md).
 
-### Exemplos (curl)
+### curl (bash)
+
+Listar serviços:
 
 ```bash
-# Serviços
 curl http://localhost:3000/services
+```
 
-# Horários livres de um dia
+Consultar horários livres de um dia:
+
+```bash
 curl "http://localhost:3000/appointments/availability?date=2026-12-20&serviceId=1"
+```
 
-# Agendar
-curl -X POST http://localhost:3000/appointments \
-  -H "Content-Type: application/json" \
-  -d '{"clienteNome":"Maria","clienteContato":"maria@email.com","serviceId":1,"inicio":"2026-12-20T10:00"}'
+Agendar:
 
-# Repetir o comando acima retorna 409 (horário ocupado)
+```bash
+curl -X POST http://localhost:3000/appointments -H "Content-Type: application/json" -d '{"clienteNome":"Maria","clienteContato":"maria@email.com","serviceId":1,"inicio":"2026-12-20T10:00"}'
+```
 
-# Cancelar
+Repetir o comando acima retorna 409 (horário ocupado).
+
+Cancelar:
+
+```bash
 curl -X PATCH http://localhost:3000/appointments/1/cancel
 ```
 
-No Windows (PowerShell), use `curl.exe` ou o Postman.
+### PowerShell
 
-## Executando os testes
+No PowerShell, `curl` é um alias de `Invoke-WebRequest`. Use `curl.exe` ou `Invoke-RestMethod`.
 
-**Forma recomendada e reproduzível: Docker Compose** (Node 20, ambiente idêntico ao validado). BDD e Fault Injection, com relatórios salvos em `docs/evidencias/`:
+Listar serviços:
 
-```bash
-docker compose --profile test run --rm --name agendafacil-test tests
+```powershell
+Invoke-RestMethod http://localhost:3000/services
 ```
 
-Desempenho via Docker: ver a seção "Executando com containers (Docker)".
+Consultar horários livres de um dia:
 
-### Execução local (npm)
-
-O projeto foi validado com Node 20. Em Node 22, o `npm run bdd` pode falhar com o erro `isn't running (status: PENDING)` (carregamento duplo do cucumber). Contorno: definir `NODE_OPTIONS=--no-experimental-require-module` ou usar o Docker.
-
-| Shell | Comando |
-|---|---|
-| bash | `NODE_OPTIONS=--no-experimental-require-module npm run bdd` |
-| PowerShell | `$env:NODE_OPTIONS="--no-experimental-require-module"; npm run bdd` |
-
-| Desafio | Comando local | Evidências geradas |
-|---|---|---|
-| 1. BDD | `npm run bdd` | `docs/evidencias/relatorio-bdd.html` e `.json` |
-| 2. Fault Injection | `npm run fault` | saída do terminal (salve um print em `docs/evidencias/`) |
-| 3. Desempenho | `npm start` em um terminal e, em outro, `npm run perf:10` e `npm run perf:30` (ou via Docker, ver abaixo) | `tests/performance/results/resultado-10vu.json` e `resultado-30vu.json`; análise em `docs/desempenho.md` |
-
-### Preparando o teste de desempenho
-
-Para que os dois experimentos tenham condições equivalentes, parta sempre do mesmo banco:
-
-```bash
-# 1. pare a API, apague o banco e crie 500 agendamentos de exemplo (a partir de amanhã)
-rm agendafacil.db        # PowerShell: Remove-Item agendafacil.db
-npm run seed:perf
-
-# 2. suba a API
-npm start
-
-# 3. em outro terminal, rode o experimento A
-npm run perf:10
-# repita o passo 1 e rode o experimento B:
-npm run perf:30
+```powershell
+Invoke-RestMethod "http://localhost:3000/appointments/availability?date=2026-12-20&serviceId=1"
 ```
 
-Por padrão, o endpoint testado é `/appointments/availability?date=<amanhã>&serviceId=1`, com a data calculada pelo script, igual nos dois experimentos. Para testar outro endpoint, defina `ENDPOINT` (no PowerShell: `$env:ENDPOINT="..."`).
+Agendar:
 
-### BDD
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/appointments -ContentType "application/json" -Body '{"clienteNome":"Maria","clienteContato":"maria@email.com","serviceId":1,"inicio":"2026-12-20T10:00"}'
+```
 
-| Item | Local |
-|---|---|
-| Comando (recomendado) | `docker compose --profile test run --rm --name agendafacil-test tests npm run bdd` |
-| Comando (local, Node 20) | `npm run bdd` (em Node 22, ver "Execução local (npm)") |
-| Cenários (5) | `tests/bdd/features/` e descrição em `docs/cenarioDeTestesBDD.md` |
-| Evidências | `docs/evidencias/relatorio-bdd.html`, `relatorio-bdd.json` e `bdd-saida.txt` |
+Cancelar:
 
-## Executando com containers (Docker)
+```powershell
+Invoke-RestMethod -Method Patch -Uri http://localhost:3000/appointments/1/cancel
+```
 
-Pré-requisitos: Docker com Docker Compose v2 (`docker compose`).
+## 5. Executando os testes
+
+### 5.1 Resumo
+
+| Desafio | Comando Docker | Comando local | Evidências |
+|---|---|---|---|
+| BDD | `docker compose --profile test run --rm --name agendafacil-test tests npm run bdd` | `npm run bdd` | `docs/evidencias/relatorio-bdd.html` e `relatorio-bdd.json` |
+| Fault Injection | `docker compose --profile test run --rm --name agendafacil-test tests npm run fault` | `npm run fault` | A preencher pela equipe de Fault Injection |
+| BDD + Fault Injection | `docker compose --profile test run --rm --name agendafacil-test tests` | `npm run fault` e depois `npm run bdd` | As mesmas das duas linhas acima |
+| Desempenho | Ver [5.4](#54-desempenho) | Ver [5.4](#54-desempenho) | `tests/performance/results/resultado-10vu.json` e `resultado-30vu.json`; análise em [docs/desempenho.md](docs/desempenho.md) |
+
+Os testes de BDD e Fault Injection não precisam da API em execução: cada um cria seu próprio banco em memória. Os testes de desempenho precisam da API.
+
+### 5.2 BDD
+
+Os cenários ficam em `tests/bdd/features/` e estão descritos em [docs/cenarioDeTestesBDD.md](docs/cenarioDeTestesBDD.md).
+
+#### Docker
+
+Passo 1. No terminal, na raiz do projeto, execute:
 
 ```bash
-# Subir a API em http://localhost:3000 (banco persistido no volume agendafacil_data)
+docker compose --profile test run --rm --name agendafacil-test tests npm run bdd
+```
+
+Resultado: o Compose constrói a imagem de teste (a primeira vez demora), executa os cenários e remove o container. O terminal mostra o resumo de cenários e passos.
+
+Passo 2. Abra os relatórios gerados em `docs/evidencias/`: `relatorio-bdd.html` (no navegador) e `relatorio-bdd.json`. A pasta é compartilhada com o container por volume.
+
+#### Local
+
+Passo 1. Instale as dependências, se ainda não instalou:
+
+```bash
+npm install
+```
+
+Passo 2. Execute os cenários:
+
+```bash
+npm run bdd
+```
+
+Resultado: o terminal mostra o resumo de cenários e passos, e os relatórios `relatorio-bdd.html` e `relatorio-bdd.json` são gravados em `docs/evidencias/`.
+
+Em Node 22, se aparecer `isn't running (status: PENDING)`, aplique o contorno da [seção 6](#6-solução-de-problemas).
+
+### 5.3 Fault Injection
+
+#### Docker
+
+```bash
+docker compose --profile test run --rm --name agendafacil-test tests npm run fault
+```
+
+#### Local
+
+```bash
+npm run fault
+```
+
+> A preencher pela equipe de Fault Injection: cenários, como executar, onde ficam as evidências e o link do documento.
+
+### 5.4 Desempenho
+
+Dois experimentos medem o mesmo endpoint com cargas diferentes: A com 10 usuários virtuais e B com 30, cada um por 60 segundos. Para que sejam comparáveis, cada experimento parte de um banco recém-criado e semeado com 500 agendamentos (a partir de amanhã).
+
+Por padrão, o endpoint testado é `/appointments/availability?date=<amanhã>&serviceId=1`, com a data calculada pelo script. Para trocar, veja [Trocar o endpoint](#trocar-o-endpoint-endpoint).
+
+#### Docker
+
+Use um único terminal, na raiz do projeto.
+
+Experimento A:
+
+1. Remova os containers e o volume do banco. Isso garante um banco limpo, como no caminho local:
+
+```bash
+docker compose down -v
+```
+
+2. Suba a API:
+
+```bash
 docker compose up -d --build api
+```
 
-# Acompanhar logs ou verificar saúde
-docker compose logs -f api
-curl http://localhost:3000/health
+3. Semeie o banco com 500 agendamentos:
 
-# Executar testes de Fault Injection e BDD (relatórios salvos em docs/evidencias/)
-docker compose --profile test run --rm --name agendafacil-test tests
-
-# Executar testes de desempenho contra o container da API (resultados em tests/performance/results/)
+```bash
 docker compose exec -T api npm run seed:perf
-docker compose --profile perf run --rm -T --name agendafacil-perf perf npm run perf:10
-# para o experimento B, recrie o banco (docker compose down -v, up, seed:perf) e rode com perf:30
-docker compose --profile perf run --rm -T --name agendafacil-perf perf npm run perf:30
+```
 
-# Parar e remover os containers (adicione -v para apagar o volume do banco)
+Resultado: a mensagem `500 agendamentos criados de AAAA-MM-DD a AAAA-MM-DD.`
+
+4. Rode o experimento A (10 usuários, 60 s):
+
+```bash
+docker compose --profile perf run --rm -T --name agendafacil-perf perf npm run perf:10
+```
+
+Resultado: tabela com tempo médio, p95, requisições por segundo e taxa de erros. O arquivo `tests/performance/results/resultado-10vu.json` é gravado.
+
+Experimento B, em banco recriado:
+
+5. Remova os containers e o volume do banco:
+
+```bash
+docker compose down -v
+```
+
+6. Suba a API novamente:
+
+```bash
+docker compose up -d --build api
+```
+
+7. Semeie o banco novamente:
+
+```bash
+docker compose exec -T api npm run seed:perf
+```
+
+8. Rode o experimento B (30 usuários, 60 s):
+
+```bash
+docker compose --profile perf run --rm -T --name agendafacil-perf perf npm run perf:30
+```
+
+Resultado: o arquivo `tests/performance/results/resultado-30vu.json` é gravado.
+
+9. Ao terminar, encerre os containers:
+
+```bash
 docker compose down
 ```
 
-Containers: `agendafacil-api` (API), `agendafacil-test` (testes) e `agendafacil-perf` (desempenho). O `docker compose run` ignora o `container_name` do compose, por isso o `--name` nos comandos acima.
+#### Local
 
-Resultados e análise dos experimentos 10 x 30 usuários: `docs/desempenho.md` e `tests/performance/results/`.
+Use dois terminais, ambos na raiz do projeto: o terminal 1 mantém a API e o terminal 2 executa semente e experimentos.
 
-## Estrutura
+Experimento A:
+
+1. No terminal 1, garanta que não há banco antigo.
+
+bash:
+
+```bash
+rm -f agendafacil.db
+```
+
+PowerShell:
+
+```powershell
+Remove-Item agendafacil.db -ErrorAction SilentlyContinue
+```
+
+2. No terminal 1, suba a API:
+
+```bash
+npm start
+```
+
+Resultado: `AgendaFácil rodando em http://localhost:3000`. Deixe esse terminal aberto.
+
+3. No terminal 2, semeie o banco com 500 agendamentos:
+
+```bash
+npm run seed:perf
+```
+
+Resultado: a mensagem `500 agendamentos criados de AAAA-MM-DD a AAAA-MM-DD.`
+
+4. No terminal 2, rode o experimento A (10 usuários, 60 s):
+
+```bash
+npm run perf:10
+```
+
+Resultado: tabela com tempo médio, p95, requisições por segundo e taxa de erros. O arquivo `tests/performance/results/resultado-10vu.json` é gravado.
+
+Experimento B, em banco recriado:
+
+5. No terminal 1, pare a API com `Ctrl+C`.
+
+6. Apague o banco (comando do passo 1).
+
+7. No terminal 1, suba a API novamente com `npm start`.
+
+8. No terminal 2, semeie novamente:
+
+```bash
+npm run seed:perf
+```
+
+9. No terminal 2, rode o experimento B (30 usuários, 60 s):
+
+```bash
+npm run perf:30
+```
+
+Resultado: o arquivo `tests/performance/results/resultado-30vu.json` é gravado.
+
+#### Trocar o endpoint (ENDPOINT)
+
+A variável `ENDPOINT` recebe o caminho com a query string, começando por `/`. Use o mesmo valor nos dois experimentos.
+
+Docker, bash:
+
+```bash
+ENDPOINT="/services" docker compose --profile perf run --rm -T --name agendafacil-perf perf npm run perf:10
+```
+
+Docker, PowerShell:
+
+```powershell
+$env:ENDPOINT="/services"; docker compose --profile perf run --rm -T --name agendafacil-perf perf npm run perf:10
+```
+
+Local, bash:
+
+```bash
+ENDPOINT="/services" npm run perf:10
+```
+
+Local, PowerShell:
+
+```powershell
+$env:ENDPOINT="/services"; npm run perf:10
+```
+
+No PowerShell, a variável vale até o fim da sessão. Para voltar ao endpoint padrão:
+
+```powershell
+Remove-Item Env:ENDPOINT
+```
+
+## 6. Solução de problemas
+
+| Sintoma | Causa | Solução |
+|---|---|---|
+| `npm run bdd` falha com `isn't running (status: PENDING)` | Node 22: carregamento duplo do cucumber. O projeto foi validado com Node 20 | Usar Docker ou aplicar o contorno abaixo (bash ou PowerShell) |
+| `npm install` tenta compilar o `better-sqlite3` e falha | Não há binário pré-compilado para a sua versão do Node, e faltam as ferramentas de build | Instalar as ferramentas de build da [seção 2](#2-pré-requisitos), usar Node 20 ou usar Docker |
+| Porta 3000 ocupada (`EADDRINUSE` ou erro ao publicar a porta) | Outra API, local ou em container, usa a porta | Encerrar o outro processo. Local: definir `PORT` (bash: `PORT=3001 npm start`; PowerShell: `$env:PORT="3001"; npm start`). Docker: definir `PORT` no terminal antes do `docker compose up`, que muda só a porta do host (acesse `http://localhost:3001`) |
+| `Conflict. The container name "/agendafacil-test" is already in use` (ou `agendafacil-perf`) | Execução anterior interrompida deixou o container | Remover com `docker rm -f agendafacil-test` (ou `agendafacil-perf`) e rodar de novo |
+| Experimento de desempenho com resultados diferentes ou disponibilidade vazia | Volume do banco mantém dados antigos (a semente soma 500 agendamentos a cada execução) | Docker: `docker compose down -v`, subir a API e semear. Local: apagar `agendafacil.db`. Ver [5.4](#54-desempenho) |
+| `curl` no PowerShell pede parâmetros ou retorna erro de cabeçalho | `curl` é alias de `Invoke-WebRequest` | Usar `curl.exe` ou `Invoke-RestMethod` ([seção 4](#4-endpoints-e-exemplos-de-uso)) |
+| `rm agendafacil.db` não funciona no PowerShell | Sintaxe de bash | Usar `Remove-Item agendafacil.db` |
+| `VAR=valor comando` não funciona no PowerShell | Sintaxe de bash | Usar `$env:VAR="valor"; comando` |
+
+Contorno do Node 22, bash:
+
+```bash
+NODE_OPTIONS=--no-experimental-require-module npm run bdd
+```
+
+Contorno do Node 22, PowerShell:
+
+```powershell
+$env:NODE_OPTIONS="--no-experimental-require-module"; npm run bdd
+```
+
+Remover um container preso:
+
+```bash
+docker rm -f agendafacil-test
+```
+
+## 7. Estrutura do projeto
 
 ```
-src/                       código da API
-  routes/                  rotas HTTP
-  services/                regras de negócio (RN01 a RN07)
-  repositories/            acesso ao banco
-  utils/datetime.js        tratamento de datas
-tests/bdd/features/        cenários .feature (Dado/Quando/Então)
-tests/bdd/steps/           implementação dos passos
-tests/fault-injection/     testes de injeção de falhas (Jest)
-tests/performance/         script autocannon e resultados
-docs/                      funcionalidades, regras de negócio, desempenho e evidências
+src/                        código da API
+  routes/                   rotas HTTP
+  services/                 regras de negócio (RN01 a RN07)
+  repositories/             acesso ao banco
+  utils/datetime.js         tratamento de datas
+  seed.js                   semente de serviços e agendamentos
+tests/
+  bdd/features/             cenários .feature (Dado/Quando/Então)
+  bdd/steps/                implementação dos passos
+  fault-injection/          testes de injeção de falhas (Jest)
+  performance/              script autocannon (run.js)
+  performance/results/      resultados dos experimentos (JSON)
+docs/                       documentação do projeto
+  evidencias/               relatórios do BDD (HTML e JSON)
+compose.yaml                serviços api, tests (perfil test) e perf (perfil perf)
+Dockerfile                  imagens de produção (API) e de teste
+cucumber.js                 configuração do BDD e dos relatórios
 ```
+
+Containers: `agendafacil-api` (API), `agendafacil-test` (BDD e Fault Injection) e `agendafacil-perf` (desempenho). O `docker compose run` ignora o `container_name` do compose, por isso o `--name` nos comandos.
+
+## 8. Documentação do projeto
+
+| Documento | Conteúdo |
+|---|---|
+| [docs/funcionalidades.md](docs/funcionalidades.md) | Requisitos funcionais e códigos de resposta |
+| [docs/regras-de-negocio.md](docs/regras-de-negocio.md) | Regras de negócio |
+| [docs/cenarioDeTestesBDD.md](docs/cenarioDeTestesBDD.md) | Cenários de BDD |
+| [docs/desempenho.md](docs/desempenho.md) | Experimentos de desempenho e análise |
+| Fault Injection | A preencher |
