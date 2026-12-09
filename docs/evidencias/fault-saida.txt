@@ -1,0 +1,39 @@
+
+> agendafacil@1.0.0 fault:report
+> jest --runInBand --verbose --colors=false --setupFilesAfterEnv="<rootDir>/tests/fault-injection/log-limpo.js" --reporters=default --reporters="<rootDir>/tests/fault-injection/reporter.js"
+
+Cenário A | falha registrada pela API: [erro] SQLITE_IOERR: disk I/O error
+Cenário B | falha registrada pela API: [erro] SQLITE_BUSY: database is locked
+Cenário 1 | falha registrada pela API: [erro] SQLITE_BUSY: database is locked
+Cenário 1.2 | falha registrada pela API: [erro] SQLITE_IOERR: disk I/O error
+Cenário 1.2 | falha registrada pela API: [erro] SQLITE_IOERR: disk I/O error
+Cenário 2 | falha registrada pela API: [erro] SQLITE_BUSY: database is locked
+Cenário 2.1 | falha registrada pela API: [erro] SQLITE_IOERR: disk I/O error
+Cenário 2.1 | falha registrada pela API: [erro] SQLITE_IOERR: disk I/O error
+Cenário 2.2 | falha registrada pela API: [erro] Falha ao atualizar status do agendamento.
+Cenário 3 | falha registrada pela API: [erro] SQLITE_IOERR: disk I/O error
+Cenário 3.1 | falha registrada pela API: [erro] SQLITE_IOERR: disk I/O error
+Cenário 3.1 | falha registrada pela API: [erro] SQLITE_IOERR: disk I/O error
+PASS tests/fault-injection/services.test.js
+  Fault Injection - GET /services
+    ✓ Cenário A: falha de acesso ao banco -> erro controlado, sem vazar detalhes (34 ms)
+    ✓ Cenário B: banco indisponível, mas a aplicação se recupera depois da falha (11 ms)
+  Fault Injection - PATCH /appointments/:id/cancel (RF04)
+    ✓ Cenário 1: falha transitória na 1ª chamada de findById -> erro controlado e recuperação na retentativa (RN05/RN06) (23 ms)
+    ✓ Cenário 1.2: falha persistente na 1ª chamada de findById -> erro controlado sem alterar estado (11 ms)
+    ✓ Cenário 2: falha transitória no updateStatus -> preserva ATIVO e recupera na retentativa (RN05/RN06) (13 ms)
+    ✓ Cenário 2.1: falha persistente no updateStatus -> aborta operação e mantém horário ocupado (11 ms)
+    ✓ Cenário 2.2: falha silenciosa no updateStatus (0 linhas afetadas) -> retorna erro controlado e recupera na retentativa (13 ms)
+    ✓ Cenário 3: falha transitória na 2ª chamada de findById -> rollback e recuperação na retentativa (RN05/RN06) (12 ms)
+    ✓ Cenário 3.1: falha persistente na 2ª chamada de findById -> rollback em todas as tentativas (11 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        0.744 s
+Ran all test suites.
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
