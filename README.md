@@ -98,6 +98,10 @@ Resultado: a mensagem `AgendaFácil rodando em http://localhost:3000`. O arquivo
 
 Detalhes, códigos de resposta e regras: [docs/funcionalidades.md](docs/funcionalidades.md) e [docs/regras-de-negocio.md](docs/regras-de-negocio.md).
 
+### Documentação interativa (Swagger)
+
+Com a API no ar, acesse [http://localhost:3000/docs](http://localhost:3000/docs). Funciona tanto com Docker quanto localmente. A especificação OpenAPI em JSON fica em `http://localhost:3000/docs.json`.
+
 ### curl (bash)
 
 Listar serviços:
@@ -430,6 +434,7 @@ src/                        código da API
   services/                 regras de negócio (RN01 a RN07)
   repositories/             acesso ao banco
   utils/datetime.js         tratamento de datas
+  docs/openapi.js           especificação OpenAPI (Swagger)
   seed.js                   semente de serviços e agendamentos
 tests/
   bdd/features/             cenários .feature (Dado/Quando/Então)
@@ -455,3 +460,4 @@ Containers: `agendafacil-api` (API), `agendafacil-test` (BDD e Fault Injection) 
 | [docs/cenarioDeTestesBDD.md](docs/cenarioDeTestesBDD.md) | Cenários de BDD |
 | [docs/desempenho.md](docs/desempenho.md) | Experimentos de desempenho e análise |
 | Fault Injection | A preencher |
+| [Swagger](http://localhost:3000/docs) | Documentação interativa da API (requer a API em execução) |
