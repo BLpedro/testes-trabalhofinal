@@ -93,14 +93,25 @@ function getById(db, idParam) {
 
 // RF04 - Cancelar agendamento
 function cancel(db, idParam) {
-  const agendamento = getById(db, idParam); // 404 se não existe (RN05)
-  if (agendamento.status === 'CANCELADO') {
-    throw new AppError(409, 'Agendamento já está cancelado.'); // RN05
-  }
-  // RN06: ao mudar o status para CANCELADO, o horário deixa de entrar na verificação
-  // de conflitos (que considera apenas agendamentos ATIVOS) e fica livre.
-  appointmentRepository.updateStatus(db, agendamento.id, 'CANCELADO');
-  return appointmentRepository.findById(db, agendamento.id);
+  const id = parseId(idParam, 'id');
+
+  // RN05 + RN06: validação, atualização e leitura final ocorrem na mesma transação.
+  // Se a persistência falhar ou não atualizar o registro, nada é persistido.
+  const confirmar = db.transaction(() => {
+    const agendamento = getById(db, id); // 404 se não existe (RN05)
+    if (agendamento.status === 'CANCELADO') {
+      throw new AppError(409, 'Agendamento já está cancelado.'); // RN05
+    }
+    // RN06: ao mudar o status para CANCELADO, o horário deixa de entrar na verificação
+    // de conflitos (que considera apenas agendamentos ATIVOS) e fica livre.
+    const atualizados = appointmentRepository.updateStatus(db, agendamento.id, 'CANCELADO');
+    if (!atualizados) {
+      throw new Error('Falha ao atualizar status do agendamento.');
+    }
+    return appointmentRepository.findById(db, agendamento.id);
+  });
+
+  return confirmar();
 }
 
 // RF05 - Verificar disponibilidade de horários em um dia
